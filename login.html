@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+      <!-- flow bite tailwind  -->
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    <!-- Flaticon UIcons CDN -->
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css">
+            <!-- fontawsome  -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body class="bg-gradient-to-r from-purple-900 via-purple-700 to-rose-300  flex justify-center items-center h-screen">
+
+  <div class="bg-white p-8 rounded-2xl shadow-lg w-96">
+
+
+    <!-- Login Form -->
+    <div id="loginForm">
+      <div class="text-center"><i class="fa-solid fa-landmark text-purple-600"></i></div>
+      <h2 class="text-2xl font-bold mb-2 text-center text-purple-600">My Bank</h2>
+      <p class="text-gray-400 mb-6 text-center">Access your Account securely</p>
+
+      <!-- account no  -->
+    <div class="relative mb-4">
+    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+      <!-- Account Icon -->
+      <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M10 2a4 4 0 100 8 4 4 0 000-8zm-6 14a6 6 0 1112 0H4z" clip-rule="evenodd"/>
+      </svg>
+    </div>
+    <input id="loginAccount" type="text" placeholder="Account number" class="w-full pl-10 pr-3 py-2 border rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-green-400">
+  </div>
+   <!-- acc password  -->
+     <div class="relative mb-4">
+    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+      <!-- Lock Icon -->
+      <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M5 8a5 5 0 1110 0v2h1a1 1 0 011 1v7a1 1 0 01-1 1H4a1 1 0 01-1-1v-7a1 1 0 011-1h1V8zm8 2V8a3 3 0 00-6 0v2h6z" clip-rule="evenodd"/>
+      </svg>
+    </div>
+    <input id="loginPassword" type="password" placeholder="Password" class="w-full pl-10 pr-3 py-2 border rounded-lg text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-green-400">
+  </div>
+
+      <button onclick="login()" class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-400 transition">Login</button>
+
+      <p class="mt-4 text-sm text-center">Don't have an Account? 
+        <a href="#" class="text-purple-600 hover:underline" onclick="showRegister()">Register</a>
+      </p>
+    </div>
+  </div>
+  <script>
+    function login() {
+      let account = document.getElementById("loginAccount").value;
+      let password = document.getElementById("loginPassword").value;
+
+      if (!account || !password) {
+        alert("Please enter both fields!");
+        return;
+      }
+
+      // Get users object
+      let users = JSON.parse(localStorage.getItem("users")) || {};
+
+      // Find user by account
+      let user = users[account];
+
+      if (!user) {
+        alert("Account not found!");
+        return;
+      }
+
+      if (user.password !== password) {
+        alert("Invalid password!");
+        return;
+      }
+
+      // Save logged in user in localStorage
+      localStorage.setItem("account", JSON.stringify(user));
+
+      alert("Login Successful!");
+      window.location.href = "./dashboard.html"; // redirect to transaction page
+    }
+  </script>
+  <!-- <script>
+
+
+
+    function login() {
+      let account = document.getElementById("loginAccount").value;
+      let password = document.getElementById("loginPassword").value;
+
+      let storedUser = localStorage.getItem(account);
+      let user = JSON.parse(storedUser);
+      if (!storedUser) {
+        alert("Account not found. Please register first.");
+        return;
+      }
+
+
+      if (user.password === password) {
+        alert("Login Successful! Welcome " + user.username);
+        window.location.href = "./dashboard.html"; // redirect to transaction page
+      } else {
+        alert("Invalid password!");
+      }
+      localStorage.setItem("account", JSON.stringify({
+        username: user.username,
+        account: user.account,
+        password: user.password,
+        balance: 0,
+        transactions: [] }));
+
+
+    }
+
+
+    function showRegister() {
+        window.location.href = "./register.html"; // redirect to transaction page
+
+    }
+  </script> -->
+
+</body>
+</html>

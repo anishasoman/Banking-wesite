@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration & Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+      <!-- flow bite tailwind  -->
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    <!-- Flaticon UIcons CDN -->
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css">
+        <!-- fontawsome  -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body class="bg-gradient-to-r from-fuchsia-900 via-fuchsia-700 to-rose-300 flex justify-center items-center h-screen">
+
+  <div class="bg-white p-8 rounded-2xl shadow-lg w-96">
+    <!-- Registration Form -->
+    <div id="registerForm">
+      <div class="text-center"><i class="fa-solid fa-landmark text-fuchsia-950"></i></div>
+      <h2 class="text-2xl font-bold mb-2 text-center text-fuchsia-950">My Bank</h2>
+      <p class="text-gray-600 mb-6 text-center">Create your Account to get started</p>
+      
+  <!-- Username -->
+  <div class="flex mb-4">
+    <span class="inline-flex items-center px-3 text-sm text-gray-600 bg-gray-200 border border-r-0 border-gray-300 rounded-l-md">
+      <!-- User Icon -->
+      <svg class="w-4 h-4 text-black" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+        <path d="M10 0a10 10 0 1 0 10 10A10.011 10.011 0 0 0 10 0Zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 13a8.949 8.949 0 0 1-4.951-1.488A3.987 3.987 0 0 1 9 13h2a3.987 3.987 0 0 1 3.951 3.512A8.949 8.949 0 0 1 10 18Z"/>
+      </svg>
+    </span>
+    <input type="text" id="regUsername" class="rounded-r-md bg-white border border-gray-300 text-gray-700 focus:ring-blue-400 focus:border-blue-400 flex-1 min-w-0 w-full text-sm p-2.5" placeholder="Username">
+  </div>
+
+  <!-- Account Number -->
+  <div class="flex mb-4">
+    <span class="inline-flex items-center px-3 text-sm text-gray-600 bg-gray-200 border border-r-0 border-gray-300 rounded-l-md">
+      <!-- Card Icon -->
+      <svg class="w-4 h-4 text-black" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M2 4h20v16H2V4zm18 2H4v2h16V6zM4 18h16v-6H4v6z"/>
+      </svg>
+    </span>
+    <input type="text" id="regAccount" class="rounded-r-md bg-white border border-gray-300 text-gray-700 focus:ring-blue-400 focus:border-blue-400 flex-1 min-w-0 w-full text-sm p-2.5" placeholder="Account Number">
+  </div>
+
+  <!-- Password -->
+  <div class="flex mb-6">
+    <span class="inline-flex items-center px-3 text-sm text-gray-600 bg-gray-200 border border-r-0 border-gray-300 rounded-l-md">
+      <!-- Lock Icon -->
+      <svg class="w-4 h-4 text-black" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6-7h-1V7a5 5 0 0 0-10 0v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7 0V7a3 3 0 0 1 6 0v3h-6z"/>
+      </svg>
+    </span>
+    <input type="password" id="regPassword" class="rounded-r-md bg-white border border-gray-300 text-gray-700 focus:ring-blue-400 focus:border-blue-400 flex-1 min-w-0 w-full text-sm p-2.5" placeholder="Password">
+ </div>
+  <button onclick="register()" class="w-full bg-fuchsia-950 text-white py-2 rounded-lg hover:bg-fuchsia-800 transition">Register</button>
+
+      <p class="mt-4 text-sm text-center">Already have an Account? 
+        <a href="#" class="text-blue-600 hover:underline" onclick="showLogin()">Sign in</a>
+      </p>
+    </div>
+
+ 
+  </div>
+<script>
+  function register() {
+    let username = document.getElementById("regUsername").value;
+    let account = document.getElementById("regAccount").value;
+    let password = document.getElementById("regPassword").value;
+
+    if (!username || !account || !password) {
+      alert("Please fill all fields!");
+      return;
+    }
+
+    // Create user object
+    let user = { username, account, password, balance: 0, transactions: [] };
+
+    // Get existing users from localStorage
+    let users = JSON.parse(localStorage.getItem("users")) || {};
+
+    // Check if account already exists
+    if (users[account]) {
+      alert("Account already exists!");
+      return;
+    }
+
+    // Save new user into users object with account as key
+    users[account] = user;
+
+    // Store updated users back to localStorage
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Registration Successful!");
+    showLogin();
+  }
+
+  function showLogin() {
+    window.location.href = "./login.html"; // redirect to login page
+  }
+</script>
+  <!-- <script>
+    function register() {
+      let username = document.getElementById("regUsername").value;
+      let account = document.getElementById("regAccount").value;
+      let password = document.getElementById("regPassword").value;
+
+      if (!username || !account || !password) {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      let user = { username, account, password};
+
+      localStorage.setItem("account", JSON.stringify(user));
+      
+
+      alert("Registration Successful!");
+      showLogin();
+    }
+
+
+    function showLogin() {
+        window.location.href = "./login.html"; // redirect to login page
+
+    }
+
+
+  </script> -->
+
+</body>
+</html>

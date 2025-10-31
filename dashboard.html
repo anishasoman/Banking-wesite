@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bank Transaction</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+    <!-- fontawsome  -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+      <!-- Navbar (Transparent White Sticky) -->
+  <nav class="bg-white/70 backdrop-blur-md shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+      <!-- Logo -->
+      <div class="flex items-center space-x-2">
+        <span class="text-2xl"><i class="fa-solid fa-landmark text-fuchsia-950"></i></span>
+        <span class="font-bold text-xl text-fuchsia-950">My Bank</span>
+      </div>
+
+      <!-- Menu -->
+      <div class="flex items-center space-x-6">
+        <a href="./index.html" class="text-fuchsia-950 hover:text-purple-700"><i class="fa-solid fa-house"></i></a>
+        <a href="./login.html" class="text-fuchsia-950 hover:text-purple-700"><i class="fa-solid fa-circle-user"></i></a>
+        <a href="#" class="text-fuchsia-950 hover:text-purple-700" onclick="logout()"><b>Logout</b></a>
+      </div>
+    </div>
+  </nav>
+  <section class="relative bg-[url('https://wallpaperaccess.com/full/2312001.jpg')] bg-cover bg-center h-screen flex items-center justify-center">
+      <!-- Overlay -->
+    <div class="absolute inset-0 bg-fuchsia-950/70"></div>
+    <div class="w-full max-w-6xl z-10">
+  <!-- Welcome Heading -->
+    <h2 id="welcomeHeading" class="text-2xl font-bold text-center text-white-700 mb-8"></h2>
+
+
+    <div class="grid md:grid-cols-2 gap-6">
+
+      <!-- Deposit Card -->
+      <div class="bg-fuchsia-200/50 rounded-2xl shadow-lg p-6">
+        <div class="text-center">
+            <h4 class="text-xl font-bold text-fuchsia-950 mb-4">Deposit</h4>
+        </div>
+      
+        <input type="password" id="depositPassword" class="w-full mb-4 p-2 border rounded-lg focus:ring-2 focus:ring-green-400 outline-none " placeholder="Enter Password">
+
+      
+        <input type="number" id="depositAmount" class="w-full mb-4 p-2 border rounded-lg focus:ring-2 focus:ring-green-400 outline-none" placeholder="Enter Amount Deposit">
+
+        <button onclick="deposit()" class="w-full bg-fuchsia-900 text-white py-2 rounded-lg hover:bg-fuchsia-700">Deposit</button>
+        <p class="mt-4 text-gray-700"><b>Balance:</b> ₹<span id="depositBalance">0.00</span></p>
+      </div>
+
+      <!-- Withdraw Card -->
+      <div class="bg-fuchsia-200/50 rounded-2xl shadow-lg p-6">
+        <div class="text-center">
+            <h4 class="text-xl font-bold text-fuchsia-950 mb-4">Withdraw</h4>
+        </div>
+        
+        <input type="password" id="withdrawPassword" class="w-full mb-4 p-2 border rounded-lg focus:ring-2 focus:ring-red-400 outline-none" placeholder="Enter Password">
+
+     
+        <input type="number" id="withdrawAmount" class="w-full mb-4 p-2 border rounded-lg focus:ring-2 focus:ring-red-400 outline-none" placeholder="Enter Amount Withdraw">
+
+        <button onclick="withdraw()" class="w-full bg-fuchsia-900 text-white py-2 rounded-lg hover:bg-fuchsia-700">Withdraw</button>
+        <p class="mt-4 text-gray-700"><b>Balance:</b> ₹<span id="withdrawBalance">0.00</span></p>
+      </div>
+
+      <!-- Transactions Card -->
+      <div class="bg-fuchsia-200/50 rounded-2xl shadow-lg p-6 md:col-span-2">
+        <div class="text-center">
+            <h4 class="text-xl font-bold text-fuchsia-950 mb-4">Transactions</h4>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6 mb-4">
+          <button onclick="showTransactions()" class="w-full bg-fuchsia-900 text-white py-2 rounded-lg hover:bg-fuchsia-700">Show Transactions</button>
+          <button onclick="clearTransactions()" class="w-full bg-gray-600 text-white py-2 rounded-lg hover:bg-gray-700">Clear Transactions</button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="min-w-full border border-gray-200 text-sm text-left">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="px-4 py-2 border">Date</th>
+                <th class="px-4 py-2 border">Type</th>
+                <th class="px-4 py-2 border">Amount</th>
+                <th class="px-4 py-2 border">Status</th>
+                <th class="px-4 py-2 border">Balance</th>
+              </tr>
+            </thead>
+            <tbody id="transactionTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<script>
+  function getAccount() {
+    const raw = localStorage.getItem("account");
+    if (!raw) return null;
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  }
+
+  function saveAccount(acc) {
+    localStorage.setItem("account", JSON.stringify(acc));
+  }
+   
+
+  function formatAmount(n) {
+    return Number(n).toFixed(2);
+  }
+
+  function refreshBalances() {
+    const acc = getAccount();
+    const balText = acc ? formatAmount(acc.balance) : "0.00";
+    document.getElementById("depositBalance").innerText = balText;
+    document.getElementById("withdrawBalance").innerText = balText;
+  }
+
+  function deposit() {
+    const acc = getAccount();
+    const pass = document.getElementById("depositPassword").value.trim();
+    const amount = parseFloat(document.getElementById("depositAmount").value);
+
+    if (!acc) { alert("No account found!"); return; }
+
+    let status = "Fail";
+    if (pass === acc.password && !isNaN(amount) && amount > 0) {
+      acc.balance = Number((acc.balance + amount).toFixed(2));
+      status = "Success";
+    }
+
+    acc.transactions.push({ 
+      type: "Deposit", 
+      amount, 
+      date: new Date().toLocaleString(), 
+      balance: acc.balance, 
+      status 
+    });
+
+    saveAccount(acc);
+    refreshBalances();
+    document.getElementById("depositAmount").value = "";
+    document.getElementById("depositPassword").value = "";
+    alert(status === "Success" ? "Amount deposited!" : "Deposit failed!");
+  }
+
+  function withdraw() {
+    const acc = getAccount();
+    const pass = document.getElementById("withdrawPassword").value.trim();
+    const amount = parseFloat(document.getElementById("withdrawAmount").value);
+
+    if (!acc) { alert("No account found!"); return; }
+
+    let status = "Fail";
+    if (pass === acc.password && !isNaN(amount) && amount > 0 && amount <= acc.balance) {
+      acc.balance = Number((acc.balance - amount).toFixed(2));
+      status = "Success";
+    }
+
+    acc.transactions.push({ 
+      type: "Withdraw", 
+      amount, 
+      date: new Date().toLocaleString(), 
+      balance: acc.balance, 
+      status 
+    });
+
+    saveAccount(acc);
+    refreshBalances();
+    document.getElementById("withdrawAmount").value = "";
+    document.getElementById("withdrawPassword").value = "";
+    alert(status === "Success" ? "Withdrawal successful!" : "Withdrawal failed!");
+  }
+
+  function showTransactions() {
+    const acc = getAccount();
+    const table = document.getElementById("transactionTable");
+    table.innerHTML = "";
+
+    if (!acc || acc.transactions.length === 0) {
+      table.innerHTML = `<tr><td colspan="5" class="px-4 py-3 text-center text-gray-500">No transactions found</td></tr>`;
+      return;
+    }
+
+    acc.transactions.slice().reverse().forEach(t => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td class="px-4 py-2 border">${t.date}</td>
+        <td class="px-4 py-2 border">${t.type}</td>
+        <td class="px-4 py-2 border">₹${formatAmount(t.amount)}</td>
+        <td class="px-4 py-2 border ${t.status === 'Success' ? 'text-green-600' : 'text-red-600'}">${t.status}</td>
+        <td class="px-4 py-2 border">₹${formatAmount(t.balance)}</td>
+      `;
+      table.appendChild(row);
+    });
+  }
+
+  function clearTransactions() {
+    const acc = getAccount();
+    if (!confirm("Clear all transactions?")) return;
+    acc.transactions = [];
+    saveAccount(acc);
+    showTransactions();
+    localStorage.removeItem("account");
+    refreshBalances();
+  }
+  function logout() {
+    if (!confirm("Logout from this Account?")) return;
+     localStorage.removeItem("account");
+     window.location.href = "./index.html"; // redirect to home page
+  }
+
+  window.onload = function() {
+    refreshBalances();
+    showTransactions();
+  };
+    // Show welcome heading + balances on page load
+  window.onload = function() {
+    const acc = getAccount();
+    if (acc) {
+      document.getElementById("welcomeHeading").innerText = `Welcome, ${acc.username}...`;
+      document.getElementById("welcomeHeading").style.color = 'white';
+    }
+    refreshBalances();
+  };
+</script>
+</body>
+</html>

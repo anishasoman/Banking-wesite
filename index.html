@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bank</title>
+    <!-- Flaticon UIcons CDN -->
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css">
+  <!-- tailwind  -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- aos  -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- fontawsome  -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <!-- flow bite tailwind  -->
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+  <!-- google font  -->
+   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
+</head>
+<style>
+    body{
+        font-family: 'Times New Roman', Times, serif;
+    }
+        /* Background animation */
+    @keyframes bgColorChange {
+      0%, 100% { background-color: oklch(83.3% 0.145 321.434); } /* light blue */
+      50% { background-color: oklch(82.7% 0.119 306.383); }       /* sky blue */
+    }
+    .animated-bg {
+      animation: bgColorChange 7s infinite alternate;
+    }
+</style>
+<body>
+
+  <!-- Navbar (Transparent White Sticky) -->
+  <nav class="bg-white/60 backdrop-blur-md shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+      <!-- Logo -->
+      <div class="flex items-center space-x-2">
+        <span class="text-2xl"><i class="fa-solid fa-landmark text-fuchsia-950"></i></span>
+        <span class="font-bold text-xl text-fuchsia-950">My Bank</span>
+      </div>
+
+      <!-- Menu -->
+      <div class="flex items-center space-x-6">
+        <a href="#" class="text-fuchsia-950 hover:text-purple-700"><b>Home</b></a>
+        <a href="./register.html" class="text-fuchsia-950 hover:text-purple-700"><b>Register</b></a>
+        <a href="./login.html" class="text-fuchsia-950 hover:text-purple-700"><b>Login</b></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="container mt-0 px-6 py-16 grid md:grid-cols-2 items-center gap-10 min-h-screen animated-bg ">
+    
+    <!-- Left Content -->
+    <div class="mx-7">
+      <h1 class="text-4xl font-bold text-fuchsia-950 mb-4">Banking Made Simple</h1>
+      <p class="text-purple-950 mb-6">
+        Experience next-level online banking with secure transactions, instant payments, 
+        and easy access anywhere in the world.
+      </p>
+      <button class="bg-fuchsia-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg shadow-md">
+        Open an Account
+      </button>
+    </div>
+
+    <!-- Right Image -->
+    <div class="justify-center mx-3">
+      <img src="./images/R.gif" 
+           alt="Bank image">
+    </div>
+      <!-- Floating Chat Icon -->
+  <button class="fixed bottom-6 right-6 bg-purple-600 text-white p-4 rounded-full shadow-lg hover:bg-fuchsia-600 transition">
+    💬
+  </button>
+  </section>
+  <!-- bank services  -->
+  <section class="bg-gray-50 flex flex-col h-screen justify-center">
+
+  <div class="py-16 px-6 text-center">
+    <h2 class="text-2xl md:text-3xl font-semibold text-fuchsia-800 mb-10">Our Banking Services</h2>
+    
+    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      
+      <!-- Card 1 -->
+      <div class="bg-white shadow-md rounded-xl p-6 hover:shadow-lg transition" data-aos="flip-down">
+        <div class="text-fuchsia-900 text-3xl mb-4">
+          <i class="fa-solid fa-mobile-retro"></i>
+        </div>
+        <h3 class="text-lg font-semibold mb-2 text-fuchsia-800">Mobile Banking</h3>
+        <p class="text-gray-600">Access your account, transfer funds, and pay bills with our secure mobile app.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-white shadow-md rounded-xl p-6 hover:shadow-lg transition" data-aos="flip-down">
+        <div class="text-fuchsia-900 text-3xl mb-4">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h3 class="text-lg font-semibold mb-2 text-fuchsia-800">Secure Transactions</h3>
+        <p class="text-gray-600">Enjoy peace of mind with advanced encryption and fraud detection.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-white shadow-md rounded-xl p-6 hover:shadow-lg transition" data-aos="flip-down">
+        <div class="text-fuchsia-900 text-3xl mb-4">
+          <i class="fa-solid fa-credit-card"></i>
+        </div>
+        <h3 class="text-lg font-semibold mb-2 text-fuchsia-800">Flexible Payments</h3>
+        <p class="text-gray-600">Choose from multiple payment options tailored to your needs.</p>
+      </div>
+
+    </div>
+</div>
+
+  </section>
+  <!-- why Section -->
+  <section class="animated-bg container px-6 py-16 grid md:grid-cols-2 items-center gap-10 bg-blue-100 min-h-screen justify-center ">
+
+    <!-- Right Image -->
+    <div class="justify-center m-10 bg-white/70 backdrop-blur-md shadow-md rounded-2xl" data-aos="zoom-in">
+      <img src="./images/savemoney.png" alt="Bank image">
+    </div>
+    <!-- Left Content -->
+      <div class="text-gray-900"  data-aos="fade-up">
+        <h1 class="text-2xl font-bold text-fuchsia-900 mb-4">Why Choose My Bank?</h1>
+        <ul class="space-y-3">
+          <li class="flex items-center">
+            <i class="fa-solid fa-circle-check text-fuchsia-800 me-3"></i>
+            24/7 Customer Support
+          </li>
+          <li class="flex items-center">
+            <i class="fa-solid fa-circle-check text-fuchsia-800 me-3"></i>
+            Instant Money Transfers
+          </li>
+          <li class="flex items-center">
+            <i class="fa-solid fa-circle-check text-fuchsia-800 me-3"></i>
+            Low Transaction Fees
+          </li>
+          <li class="flex items-center">
+            <i class="fa-solid fa-circle-check text-fuchsia-800 me-3"></i>
+            Trusted by Millions Worldwide
+          </li>
+        </ul>
+      </div>
+
+  </section>
+    <!--customer Review  -->
+  <section class="bg-gray-50 flex flex-col h-screen justify-center">
+
+  <div class="py-16 px-6 text-center">
+    <h2 class="text-2xl md:text-3xl font-semibold text-fuchsia-900 mb-10">Our Banking Services</h2>
+    
+    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      
+      <!-- Card 1 -->
+      <div class="bg-white shadow-md rounded-xl p-6 hover:shadow-lg transition" data-aos="fade-up">
+        <p class="text-gray-600">"Access your account, transfer funds, and pay bills with our secure mobile app."</p>
+         <h3 class="text-lg font-semibold mb-2 text-fuchsia-800">John Deon</h3>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-white shadow-md rounded-xl p-6 hover:shadow-lg transition" data-aos="fade-up">
+        <p class="text-gray-600 ">"Enjoy peace of mind with advanced encryption and fraud detection."</p>
+         <h3 class="text-lg font-semibold mb-2 text-fuchsia-800">Annie George</h3>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-white shadow-md rounded-xl p-6 hover:shadow-lg transition" data-aos="fade-up">
+        <p class="text-gray-600">"Choose from multiple payment options tailored to your needs."</p>
+         <h3 class="text-lg font-semibold mb-2 text-fuchsia-800">Richard Hong</h3>
+      </div>
+
+    </div>
+</div>
+
+  </section>
+   <!-- plans -->
+  <section class="animated-bg">
+      <div class="flex flex-col items-center justify-center min-h-screen px-6 py-16">
+    <!-- Heading -->
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-fuchsia-900">Choose Your Plan</h2>
+      <p class="text-fuchsia-600 mt-2 text-base ">Flexible options for individuals and businesses</p>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div class="grid gap-8 md:gap-10 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl w-full">
+      
+      <!-- Basic Plan -->
+      <div data-aos="flip-left" class="bg-white/70 rounded-2xl shadow-md p-8 text-center transition-transform duration-300 hover:scale-105 hover:shadow-xl hover:border-2 border-purple-500">
+        <h3 class="text-xl  text-gray-800 mb-2 font-bold">Basic</h3>
+        <p class="text-gray-500 mb-4 md:text-lg">Perfect for individuals</p>
+        <p class="text-4xl font-bold text-black-700 mb-6">$0<span class="text-base font-normal">/mon</span></p>
+        <ul class="text-gray-600 space-y-2 mb-6">
+          <li><i class="fa-duotone fa-solid fa-check text-fuchsia-600"></i> Free Account</li>
+          <li><i class="fa-duotone fa-solid fa-check text-fuchsia-600"></i> Mobile App</li>
+          <li><i class="fa-duotone fa-solid fa-check text-fuchsia-600"></i> Secure Payments</li>
+        </ul>
+        <button class="bg-fuchsia-600 text-white px-6 py-2 rounded-lg hover:bg-purple-600 transition">Get Started</button>
+      </div>
+      
+      <!-- Premium Plan -->
+      <div data-aos="flip-left" class="bg-white/70 rounded-2xl shadow-md p-8 text-center  transition-transform duration-300 hover:scale-105 hover:shadow-xl hover:border-2 border-purple-500">
+        <h3 class="text-xl  text-gray-800 mb-2 font-bold">Premium</h3>
+        <p class="text-gray-500 mb-4 md:text-lg">Best for small businesses</p>
+        <p class="text-4xl font-bold text-black-700 mb-6">$15<span class="text-base font-normal">/mon</span></p>
+        <ul class="text-gray-600 space-y-2 mb-6">
+          <li><i class="fa-duotone fa-solid fa-check text-fuchsia-600"></i> All Basic Features</li>
+          <li><i class="fa-duotone fa-solid fa-check text-fuchsia-600"></i> Priority Support</li>
+          <li><i class="fa-duotone fa-solid fa-check text-fuchsia-600"></i> Lower Fees</li>
+        </ul>
+        <button class="bg-fuchsia-600 text-white px-6 py-2 rounded-lg hover:bg-purple-600 transition">Get Started</button>
+      </div>
+      
+      <!-- Enterprise Plan -->
+      <div data-aos="flip-left" class="bg-white/70 rounded-2xl shadow-md p-8 text-center transition-transform duration-300 hover:scale-105 hover:shadow-xl hover:border-2 border-purple-500">
+        <h3 class="text-xl text-gray-800 mb-2 font-bold">Enterprise</h3>
+        <p class="text-gray-500 mb-4 md:text-lg">For large organizations</p>
+        <p class="text-4xl font-bold text-black-700 mb-6">$50<span class="text-base font-normal">/mon</span></p>
+        <ul class="text-gray-600 space-y-2 mb-6">
+          <li><i class="fa-duotone fa-solid fa-check text-fuchsia-600"></i> Unlimited Accounts</li>
+          <li><i class="fa-duotone fa-solid fa-check text-fuchsia-600"></i> Dedicated Manager</li>
+          <li><i class="fa-duotone fa-solid fa-check text-fuchsia-600"></i> Custom Features</li>
+        </ul>
+        <button class="bg-fuchsia-600 text-white px-6 py-2 rounded-lg hover:bg-purple-600 transition">Get Started</button>
+      </div>
+
+    </div>  
+  </div>
+ </section>
+ <!-- join  -->
+  <section class="bg-fuchsia-900 flex items-center justify-center min-h-screen" data-aos="zoom-in">
+
+  <!-- Card Section -->
+  <div class="bg-fuchsia-300/50 p-8 rounded-2xl shadow-lg max-w-md text-center ">
+    <h2 class="text-2xl font-bold text-white mb-3">
+      Ready to Experience Modern Banking?
+    </h2>
+    <p class="text-white mb-6">
+      Open your account today and enjoy seamless transactions with My Bank.
+    </p>
+    <a href="#"
+       class="bg-gray-50 text-fuchsia-950 font-bold px-5 py-2 rounded-lg shadow  hover:border-2 border-purple-500 transition">
+      Join Now
+    </a>
+  </div>
+  </div>
+</section>
+ <!-- Footer -->
+  <footer class="bg-white text-black" style="font-family: 'Inter', sans-serif;">
+    <div class="max-w-screen-xl mx-auto px-6 py-12">
+
+      <!-- Social Media Icons -->
+      <div class="flex justify-center space-x-6 mb-10">
+        <a href="#" class="text-blue-400 hover:scale-110 transition"><i class="fab fa-facebook fa-2x"></i></a>
+        <a href="#" class="text-sky-400 hover:scale-110 transition"><i class="fab fa-twitter fa-2x"></i></a>
+        <a href="#" class="text-pink-400 hover:scale-110 transition"><i class="fab fa-instagram fa-2x"></i></a>
+        <a href="#" class="text-red-500 hover:scale-110 transition"><i class="fab fa-youtube fa-2x"></i></a>
+        <a href="#" class="text-blue-500 hover:scale-110 transition"><i class="fab fa-linkedin fa-2x"></i></a>
+      </div>
+
+      <!-- Links Section -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm leading-6">
+        <div>
+          <h2 class="font-bold mb-4 uppercase text-fuchsia-900">About</h2>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:underline">Our Company</a></li>
+            <li><a href="#" class="hover:underline">Social Impact</a></li>
+            <li><a href="#" class="hover:underline">Careers</a></li>
+            <li><a href="#" class="hover:underline">Investor Relations</a></li>
+            <li><a href="#" class="hover:underline">Suppliers</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="font-bold mb-4 uppercase text-fuchsia-900">Business</h2>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:underline">Media Center</a></li>
+            <li><a href="#" class="hover:underline">Business Solutions</a></li>
+            <li><a href="#" class="hover:underline">Corporate Finance</a></li>
+            <li><a href="#" class="hover:underline">Dealer Services</a></li>
+            <li><a href="#" class="hover:underline">Ally Ventures</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="font-bold mb-4 uppercase text-fuchsia-900">Learn</h2>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:underline">Conversationally</a></li>
+            <li><a href="#" class="hover:underline">Financial Education</a></li>
+            <li><a href="#" class="hover:underline">Resources</a></li>
+            <li><a href="#" class="hover:underline">Contact Us</a></li>
+            <li><a href="#" class="hover:underline">Give Feedback</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="font-bold mb-4 uppercase text-fuchsia-900">Support</h2>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:underline">ATM Locator</a></li>
+            <li><a href="#" class="hover:underline">Site Map</a></li>
+            <li><a href="#" class="hover:underline">Shop Ally Gear</a></li>
+            <li><a href="#" class="hover:underline">Accessibility</a></li>
+            <li><a href="#" class="hover:underline">Terms & Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t border-white/30 my-8"></div>
+
+      <!-- Contact Section -->
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-sm">
+        <div class="flex items-center gap-3">
+          <i class="fas fa-phone-alt text-fuchsia-500"></i>
+          <span>+1 (800) 123-4567</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <i class="fas fa-envelope text-fuchsia-500"></i>
+          <span>support@mybank.com</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <i class="fas fa-map-marker-alt text-fuchsia-500"></i>
+          <span>123 Finance St, New York, NY</span>
+        </div>
+      </div>
+
+      <!-- Bottom Note -->
+      <div class="text-center text-xs mt-6 opacity-80">
+        © 2025 MyBank. All rights reserved.
+      </div>
+
+    </div>
+  </footer>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+  </script>
+</body>
+</html>
