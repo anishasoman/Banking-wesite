@@ -1,6 +1,6 @@
 Built a Responsive Bank Transaction System using HTML, CSS & JavaScript
 Just completed a mini web project — a Bank Deposit, Withdraw & Transaction Tracker 
-🔹 Tech Stack: HTML, CSS (Bootstrap 5), and JavaScript
+🔹 Tech Stack: HTML, CSS,Tailwind and JavaScript
 🔹 Features:
 ✅ Developed attractive responsive Landing page 
 ✅ Setup register and login pages 
